@@ -23,12 +23,14 @@ button,label{cursor:pointer;-webkit-tap-highlight-color:transparent}
 <style>
 /* embed version: phone only, transparent page */
 html,body{background:radial-gradient(120% 90% at 0% 0%,#c9d9ff 0%,rgba(201,217,255,0) 55%),radial-gradient(90% 80% at 100% 0%,#ffd6c9 0%,rgba(255,214,201,0) 55%),radial-gradient(90% 90% at 100% 100%,#cdeee3 0%,rgba(205,238,227,0) 60%),radial-gradient(90% 90% at 0% 100%,#e6dcff 0%,rgba(230,220,255,0) 60%),#f4f5fb!important;min-height:100%}
-.stage{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:100vh;padding:20px 12px!important;max-width:none}
+.stage{display:flex!important;flex-direction:row;align-items:center;justify-content:center;gap:28px;height:100vh;min-height:0;overflow:hidden;padding:20px 24px!important;max-width:none}
 .phone{zoom:var(--fitz,1)}
 .obtn .btn,.obtn button{font-size:13px}
-.intro{display:flex!important;flex-direction:column;align-items:center;order:2;text-align:center}
+.intro{display:flex!important;flex-direction:column;align-items:stretch;order:0;text-align:left;width:190px;flex:none}
 .intro h1,.intro>p,.intro ul,.intro .note{display:none!important}
-.obtn{justify-content:center}
+.obtn{flex-direction:column;justify-content:center;gap:10px}
+.obtn .ghost{width:100%;padding:10px 14px}
+@media(max-width:700px){.stage{flex-direction:column;height:auto;min-height:100vh;overflow:visible;gap:14px;padding:20px 12px!important}.intro{order:2;width:auto;align-items:center}.obtn{flex-direction:row}.obtn .ghost{width:auto}}
 @media(max-width:500px){.stage{padding:0!important;display:flex!important}.phone{width:100%;height:100dvh}.intro{display:none!important}}
 </style>
 </head>
@@ -72,7 +74,7 @@ html,body{background:radial-gradient(120% 90% at 0% 0%,#c9d9ff 0%,rgba(201,217,2
 @keyframes in{from{opacity:0;transform:translateX(14px)}}
 @keyframes up{from{transform:translateY(100%)}}
 @keyframes fade{from{opacity:0}}
-@keyframes drop{from{transform:translateY(-130%)}}
+@keyframes drop{from{transform:translateY(-190%);opacity:0}45%{opacity:1}to{transform:none;opacity:1}}
 @keyframes pop{40%{transform:scale(1.15)}}
 @keyframes bob{50%{transform:translateY(-6px) rotate(-3deg)}}
 @keyframes cf{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
@@ -1463,7 +1465,7 @@ H&&H.ready?H.ready(start):start(H?.data??{});
 }
 </script>
 <script>
-(function(){function fit(){if(innerWidth<=500){document.documentElement.style.setProperty('--fitz',1);return}var z=Math.min(1,(innerHeight-96)/868);document.documentElement.style.setProperty('--fitz',Math.max(.55,z).toFixed(3))}fit();addEventListener('resize',fit)})();
+(function(){function fit(){if(innerWidth<=500){document.documentElement.style.setProperty('--fitz',1);return}var z=Math.min(1,(innerHeight-(innerWidth<=700?96:44))/868);document.documentElement.style.setProperty('--fitz',Math.max(.55,z).toFixed(3))}fit();addEventListener('resize',fit)})();
 </script>
 </body>
 </html>
