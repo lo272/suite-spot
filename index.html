@@ -504,17 +504,17 @@ const SAMPLE={
   maya:{e:'📚',t:'Friends over to study',g:2,u:'Until 9 PM'},jordan:{e:'🎉',t:'Pregame tonight',g:4,u:'Tonight'},
   asks:['Can someone grab milk?','Can I borrow a charger?','Who has the vacuum?','Anyone want boba?'],
   ideas:['Boyfriend staying over','Girlfriend coming over','Study group here','Birthday plans','Movie night','Deep cleaning'],
-  ev:['Maya’s chem midterm','Priya’s parents visiting'],mood:{e:'😓',t:'finals killing us'}},
+  ev:['Maya’s chem midterm','Priya’s parents visiting'],mood:{e:'🎉',t:'good vibes only'}},
  family:{hus:[['👵','Grandma staying over',1],['👫','Friends coming over',3],['📚','Homework time, quiet please',0],['🍝','Dinner’s ready!',0],['🚗','Need a ride later',0],['😴','Baby’s napping',0],['🎬','Family movie night',0]],
   maya:{e:'📚',t:'Homework time, quiet please',g:0,u:'Until 9 PM'},jordan:{e:'👫',t:'Jordan’s friends are over',g:3,u:'Tonight'},
   asks:['Can someone grab milk?','Who can drive me to practice?','Can someone walk the dog?','Dinner at 7?'],
   ideas:['Grandma staying over','Cousins visiting','Sleepover tonight','Date night','Family movie night','Spring cleaning'],
-  ev:['Maya’s math test','Grandma visiting'],mood:{e:'🍝',t:'family dinner night'}},
+  ev:['Maya’s math test','Grandma visiting'],mood:{e:'🎉',t:'good vibes only'}},
  adults:{hus:[['💕','Partner coming over',1],['👫','Friends coming over',3],['💻','Working from home, quiet please',0],['🌙','Early shift tomorrow',0],['🍝','Cooking, come eat!',0],['🎮','Game night, join us',0],['🚪','Need the room to myself',0]],
   maya:{e:'💻',t:'Working from home, quiet please',g:0,u:'Until 5 PM'},jordan:{e:'👫',t:'Friends coming over',g:3,u:'Tonight'},
   asks:['Can someone grab milk?','Can I borrow a charger?','Who has the vacuum?','Anyone want takeout?'],
   ideas:['Partner staying over','Friends coming over','Working late','Birthday plans','Movie night','Deep cleaning'],
-  ev:['Maya’s work deadline','Priya’s parents visiting'],mood:{e:'💼',t:'crunch week'}}};
+  ev:['Maya’s work deadline','Priya’s parents visiting'],mood:{e:'🎉',t:'good vibes only'}}};
 function applyWho(){const P=SAMPLE[GRP()];if(['Suite 4B','Our house','Apt 3F'].includes(S.suite))S.suite=GRP()==='family'?'Our house':GRP()==='adults'?'Apt 3F':'Suite 4B';S.hus=P.hus.map(([e,t,g],i)=>({id:'h'+(i+1),e,t,g})).concat((S.hus||[]).filter(h=>h.cu));
  const mm=mate('maya'),jj=mate('jordan');mm.hu={...P.maya,w:'r4',r:{'👍':['jordan']}};jj.hu={...P.jordan,w:'r4',r:{'🙌':['maya','priya']}};
  const e1=S.events.find(e=>e.id===1),e3=S.events.find(e=>e.id===3);if(e1)e1.t=P.ev[0];if(e3)e3.t=P.ev[1];S.smood={...P.mood,by:'maya'};
@@ -553,7 +553,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 
 function fresh(){return{
  step:'welcome',tab:'home',sheet:null,alert:null,hs:null,suite:'Suite 4B',form:{},draft:{},err:'',unread:2,filter:'all',sel:TODAY,month:TODAY.slice(0,7),nid:100,
- loc:{on:false,find:false,mode:'exact'},cover:{raw:'',toon:'',mode:'toon'},ref:{joined:0,sent:[]},vent:null,gcal:{on:false,hide:false,busy:true},notif:false,smood:{e:'😓',t:'finals killing us',by:'maya'},theme:'party',venmo:{handle:''},xfilter:'all',pays:[],
+ loc:{on:false,find:false,mode:'exact'},cover:{raw:'',toon:'',mode:'toon'},ref:{joined:0,sent:[]},vent:null,gcal:{on:false,hide:false,busy:true},notif:false,smood:{e:'🎉',t:'good vibes only',by:'maya'},theme:'party',venmo:{handle:''},xfilter:'all',pays:[],
  exp:[{id:'x1',t:'Grocery run',amt:64.8,cat:'groceries',by:'maya',split:['me','maya','priya','jordan'],d:addD(-3)},{id:'x2',t:'Wifi',amt:60,cat:'utilities',by:'maya',split:['me','maya','priya','jordan'],d:addD(-6)},{id:'x3',t:'Electric bill',amt:84.2,cat:'utilities',by:'jordan',split:['me','maya','priya','jordan'],d:addD(-10)},{id:'x4',t:'Pizza night',amt:42,cat:'food',by:'me',split:['me','priya','jordan'],d:addD(-2)},{id:'x5',t:'Paper towels and dish soap',amt:18.4,cat:'supplies',by:'priya',split:['me','maya','priya','jordan'],d:addD(-1)}],
  bills:[{id:'b1',t:'Wifi',amt:60,cat:'utilities',by:'maya',due:addD(2),done:false},{id:'b2',t:'Electric',amt:84.2,cat:'utilities',by:'jordan',due:addD(6),done:false},{id:'b3',t:'Rent',amt:3200,cat:'rent',by:'priya',due:iso(new Date(new Date().getFullYear(),new Date().getMonth()+1,1)),done:false}],
  loans:[{id:'l1',item:'HDMI cable',e:'🔌',from:'jordan',to:'me',since:'2 days ago'},{id:'l2',item:'umbrella',e:'☂️',from:'me',to:'maya',since:'Yesterday'}],
@@ -731,14 +731,15 @@ function obView(){
  const s=S.step;
  if(s==='welcome')return`<div class="ob wel"><svg class="deco" viewBox="0 0 360 130" aria-hidden="true"><circle cx="16" cy="58" r="2.6" fill="#FF5FA2"/><rect x="45" y="59" width="10" height="3" rx="1.5" fill="#FF5FA2" transform="rotate(69 45 59)"/><rect x="81" y="37" width="10" height="3" rx="1.5" fill="#F28C38" transform="rotate(29 81 37)"/><rect x="54" y="75" width="10" height="3" rx="1.5" fill="#FFB703" transform="rotate(24 54 75)"/><path d="M79 30l2 4.5 4.8.6-3.5 3.3.9 4.7-4.2-2.3-4.2 2.3.9-4.7-3.5-3.3 4.8-.6z" fill="#FFB703"/><circle cx="311" cy="76" r="2.6" fill="#FFB703"/><path d="M342 106q4-6 8 0t8 0" fill="none" stroke="#8E6BC9" stroke-width="1.6" stroke-linecap="round" transform="rotate(4 342 106)"/><rect x="64" y="22" width="10" height="3" rx="1.5" fill="#ED3241" transform="rotate(60 64 22)"/><path d="M29 46l2 4.5 4.8.6-3.5 3.3.9 4.7-4.2-2.3-4.2 2.3.9-4.7-3.5-3.3 4.8-.6z" fill="#8E6BC9"/><rect x="70" y="59" width="10" height="3" rx="1.5" fill="#FFB703" transform="rotate(10 70 59)"/><path d="M336 46q4-6 8 0t8 0" fill="none" stroke="#F28C38" stroke-width="1.6" stroke-linecap="round" transform="rotate(3 336 46)"/><circle cx="9" cy="11" r="2.6" fill="#FFB703"/><path d="M47 34l2 4.5 4.8.6-3.5 3.3.9 4.7-4.2-2.3-4.2 2.3.9-4.7-3.5-3.3 4.8-.6z" fill="#5BC0EB"/><path d="M317 34l2 4.5 4.8.6-3.5 3.3.9 4.7-4.2-2.3-4.2 2.3.9-4.7-3.5-3.3 4.8-.6z" fill="#5BC0EB"/><path d="M305 10l2 4.5 4.8.6-3.5 3.3.9 4.7-4.2-2.3-4.2 2.3.9-4.7-3.5-3.3 4.8-.6z" fill="#ED3241"/><path d="M325 44l2 4.5 4.8.6-3.5 3.3.9 4.7-4.2-2.3-4.2 2.3.9-4.7-3.5-3.3 4.8-.6z" fill="#ED3241"/><path d="M17 89q4-6 8 0t8 0" fill="none" stroke="#06C59A" stroke-width="1.6" stroke-linecap="round" transform="rotate(149 17 89)"/><circle cx="347" cy="77" r="2.6" fill="#5BC0EB"/><path d="M51 88q4-6 8 0t8 0" fill="none" stroke="#FFB703" stroke-width="1.6" stroke-linecap="round" transform="rotate(113 51 88)"/><path d="M43 55q4-6 8 0t8 0" fill="none" stroke="#FFB703" stroke-width="1.6" stroke-linecap="round" transform="rotate(11 43 55)"/><path d="M354 101l2 4.5 4.8.6-3.5 3.3.9 4.7-4.2-2.3-4.2 2.3.9-4.7-3.5-3.3 4.8-.6z" fill="#5BC0EB"/><circle cx="340" cy="76" r="2.6" fill="#5BC0EB"/><path d="M37 36l2 4.5 4.8.6-3.5 3.3.9 4.7-4.2-2.3-4.2 2.3.9-4.7-3.5-3.3 4.8-.6z" fill="#06C59A"/><path d="M270 47l2 4.5 4.8.6-3.5 3.3.9 4.7-4.2-2.3-4.2 2.3.9-4.7-3.5-3.3 4.8-.6z" fill="#8E6BC9"/><path d="M10 67l2 4.5 4.8.6-3.5 3.3.9 4.7-4.2-2.3-4.2 2.3.9-4.7-3.5-3.3 4.8-.6z" fill="#8E6BC9"/><circle cx="309" cy="83" r="2.6" fill="#06C59A"/></svg>${LOGO(84)}
   <h1>Suite Spot</h1>
-  <p class="tag">No more awkward group chat texts.</p>
-  <p class="mission">Promoting <b>harmonious living</b>: fair chores, easy bill splitting and real check-ins, so your shared space feels like home 🏠💙</p>
+  <p class="tag">Coliving, but make it fun. 🎉</p>
+  <p class="mission">The fun way to live together: build your floor plan, share your mood, post heads-ups, see who’s home and keep the <b>good vibes</b> going 🏠💙</p>
   <div class="chat"><div class="s" style="font-weight:600">Suite group chat 💬</div>
    <div class="bub st">the bathroom is really dirty whos turn is it to clean it?</div>
    <div class="arr">${ic(I.down,14,2.6)}With Suite Spot</div>
    <div class="row" style="background:var(--sg);border-radius:14px;min-height:48px"><span class="chk on" style="animation:none">${ic(I.check,16,3)}</span><span class="t"><b>Clean the bathroom</b><div class="s">Jordan’s turn · Today</div></span></div>
    <p class="s ailine">✨ Suite Spot’s AI decides whose turn it is based on who did it last, who’s busy and who has the fewest chores, so nobody has to keep score.</p></div>
   <div class="grow"></div>
+  <p class="tag" style="font-size:16px;margin:8px 4px 12px">Less tension, more good times. 💙</p>
   <button class="btn" data-act="go" data-s="who" style="margin-bottom:8px">Get started</button></div>`;
  if(s==='who')return`<div class="ob">${back('welcome')}${dots(0)}
   <h1>Who’s living together?</h1><p>This helps Suite Spot fit your place.</p>
@@ -1199,7 +1200,7 @@ function alertView(){
 }
 
 let saveT;
-function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{if(S.step==='app')localStorage.setItem('suitespot.v1',JSON.stringify({...S,hs:null,sheet:null,alert:null}));else localStorage.removeItem('suitespot.v1')}catch(e){try{localStorage.setItem('suitespot.v1',JSON.stringify({...S,hs:null,sheet:null,alert:null,cover:{raw:'',toon:'',mode:'toon'}}))}catch(e2){}}},400)}
+function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{if(S.step==='app')localStorage.setItem('suitespot.v2',JSON.stringify({...S,hs:null,sheet:null,alert:null}));else localStorage.removeItem('suitespot.v2')}catch(e){try{localStorage.setItem('suitespot.v2',JSON.stringify({...S,hs:null,sheet:null,alert:null,cover:{raw:'',toon:'',mode:'toon'}}))}catch(e2){}}},400)}
 function marquee(){requestAnimationFrame(()=>document.querySelectorAll('#phone .mqw').forEach(w=>{const t=w.firstElementChild,o=t.scrollWidth-w.clientWidth+14;if(o>4){w.classList.add('mq');w.style.setProperty('--d',-o+'px');w.style.setProperty('--dur',Math.max(3,o/18)+'s')}else w.classList.remove('mq')}))}
 function render(){
  setTimeout(marquee,0);
@@ -1224,7 +1225,7 @@ function capture(){
  if(S.step==='app'&&S.tab==='me'&&!S.hs){if('f-myname'in S.form)me().n=(S.form['f-myname']||'').trim().slice(0,20)||'You';const s=(S.form['f-mysuite']||'').trim();if(s)S.suite=s.slice(0,24)}
 }
 let undoFn=null;
-function toast(title,text,undo){undoFn=undo||null;toastEl.innerHTML=`<div class="tb" role="status"><span class="appi">${ic(I.bell,19,2.2)}</span><span style="flex:1"><b>${esc(title)}</b><span>${esc(text)}</span></span>${undo?'<button class="undo" data-undo>Undo</button>':'<span class="s">now</span>'}</div>`;clearTimeout(tt);tt=setTimeout(()=>{toastEl.innerHTML='';undoFn=null},undo?5000:3400)}
+function toast(title,text,undo){if(S&&S.step!=='app'&&title!=='Pick one first'&&title!=='Hmm')return;undoFn=undo||null;toastEl.innerHTML=`<div class="tb" role="status"><span class="appi">${ic(I.bell,19,2.2)}</span><span style="flex:1"><b>${esc(title)}</b><span>${esc(text)}</span></span>${undo?'<button class="undo" data-undo>Undo</button>':'<span class="s">now</span>'}</div>`;clearTimeout(tt);tt=setTimeout(()=>{toastEl.innerHTML='';undoFn=null},undo?5000:3400)}
 toastEl.addEventListener('click',e=>{if(e.target.closest('[data-undo]')&&undoFn){const f=undoFn;undoFn=null;f();capture();render()}toastEl.innerHTML=''});
 function confetti(el){
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
@@ -1428,7 +1429,7 @@ const A={
  hsgot:()=>{const r=A.hsreq();r.got='me';r.reply='';notif('You’re lending Priya a charger 🔌');if(!S.loans.some(l=>l.to==='priya'&&l.item==='phone charger'))S.loans.unshift({id:'l'+(++S.nid),item:'phone charger',e:'🔌',from:'me',to:'priya',since:'Just now'});S.hs.banner=2;clearTimeout(hsT);hsT=setTimeout(()=>{if(S.hs){S.hs.banner=3;render()}},3200)},
  hsno:()=>{A.hsreq();S.hs.banner=3},
  hsapp:()=>{A.hsexit('home')},
- restart:()=>{clearTimeout(hsT);try{localStorage.removeItem('suitespot.v1')}catch(e){}S=fresh();lastKey='';toastEl.innerHTML=''}
+ restart:()=>{clearTimeout(hsT);try{localStorage.removeItem('suitespot.v2')}catch(e){}S=fresh();lastKey='';toastEl.innerHTML=''}
 };
 
 phone.addEventListener('click',e=>{const cv=e.target.closest('.lrc');if(cv&&!e.target.closest('[data-act]')&&!cv.closest('.sh')){cv.classList.toggle('show');clearTimeout(cv._t);cv._t=setTimeout(()=>cv.classList.remove('show'),3500);return}const el=e.target.closest('[data-act]');if(!el||el.disabled)return;capture();A[el.dataset.act]?.(el.dataset,el);render()});
@@ -1459,7 +1460,7 @@ setInterval(()=>{if(!S||S.hs||S.step!=='app'||S.tab!=='home'||S.sheet||S.alert||
 $('restart').addEventListener('click',()=>{A.restart();render()});
 $('hsbtn').addEventListener('click',()=>{capture();A.showhs();render()});
 
-function start(d){if(!(d&&d.step)){try{const v=localStorage.getItem('suitespot.v1');if(v)d=JSON.parse(v)}catch(e){}}S=d&&d.step&&d.rooms&&d.ref&&d.loc?d:fresh();S.gcal=S.gcal||{on:false,hide:false,busy:true};S.loans=S.loans||[];if(S.smood===undefined)S.smood={e:'😓',t:'finals killing us',by:'maya'};{const m=S.mates[0];m.photo='';m.pic='avatar';if(!m.look)m.look=randomLook()}S.theme=S.theme||'party';if(!S.exp){const F=fresh();S.exp=F.exp;S.bills=F.bills;S.pays=[];S.venmo={handle:''};S.xfilter='all';S.mates.forEach((m,i)=>m.vh=m.vh||F.mates[i]&&F.mates[i].vh)}if(S.tab==='me'&&0)S.tab='home';if(S.hs){S.hs=null}render()}
+function start(d){if(!(d&&d.step)){try{const v=localStorage.getItem('suitespot.v2');if(v)d=JSON.parse(v)}catch(e){}}S=d&&d.step&&d.rooms&&d.ref&&d.loc?d:fresh();S.gcal=S.gcal||{on:false,hide:false,busy:true};S.loans=S.loans||[];if(S.smood===undefined)S.smood={e:'🎉',t:'good vibes only',by:'maya'};{const m=S.mates[0];m.photo='';m.pic='avatar';if(!m.look)m.look=randomLook()}S.theme=S.theme||'party';if(!S.exp){const F=fresh();S.exp=F.exp;S.bills=F.bills;S.pays=[];S.venmo={handle:''};S.xfilter='all';S.mates.forEach((m,i)=>m.vh=m.vh||F.mates[i]&&F.mates[i].vh)}if(S.tab==='me'&&0)S.tab='home';if(S.hs){S.hs=null}render()}
 H?.snapshot?.(()=>S);
 H&&H.ready?H.ready(start):start(H?.data??{});
 }
