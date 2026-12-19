@@ -55,7 +55,7 @@ html,body{background:radial-gradient(120% 90% at 0% 0%,#c9d9ff 0%,rgba(201,217,2
 <h1>Suite Spot, live</h1>
 <p>A working prototype of the roommate coordination app. Tap through onboarding, then try every feature on the phone.</p>
 <ul><li><b></b>Make an avatar that changes with your mood</li><li><b></b>Post heads-ups like “friends over to study”</li><li><b></b>Turn passive-aggressive texts into polite asks</li><li><b></b>See who’s home, invite suites, earn rewards</li><li><b></b>Smart reminders to return what you borrowed</li><li><b></b>Split bills and groceries, pay through Venmo</li></ul>
-<div class="obtn"><button class="ghost f" id="hsbtn">Show a home screen notification</button><button class="ghost" id="restart">Restart the demo</button></div>
+<div class="obtn"><button class="ghost f" id="hsbtn">Show a notification</button><button class="ghost" id="restart">Restart the demo</button></div>
 <p class="note">Suitemates, places and data are sample content.</p>
 </section>
 
@@ -1474,7 +1474,7 @@ H&&H.ready?H.ready(start):start(H?.data??{});
 }
 </script>
 <script>
-(function(){function fit(){var m=innerWidth<=700,z=Math.min(1,(innerWidth-(m?24:300))/414,(innerHeight-(m?86:40))/868);if(!m)z=Math.min(1,(innerHeight-40)/868);document.documentElement.style.setProperty('--fitz',Math.max(.3,z).toFixed(3))}fit();addEventListener('resize',fit)})();
+(function(){function fit(){var m=innerWidth<=700,z=Math.min(1,(innerWidth-(m?24:300))/414,(innerHeight-(m?80:40))/868);if(!m)z=Math.min(1,(innerHeight-40)/868);document.documentElement.style.setProperty('--fitz',Math.max(.3,z).toFixed(3))}fit();addEventListener('resize',fit)})();
 </script>
 <style>
 /* calmer living room: no flicker or strobing */
@@ -1489,10 +1489,10 @@ H&&H.ready?H.ready(start):start(H?.data??{});
 <style>
 /* small screens: whole phone, scaled down, buttons below */
 @media(max-width:700px){
- .stage{flex-direction:column!important;justify-content:center!important;height:100dvh!important;min-height:0!important;overflow:hidden!important;gap:12px!important;padding:12px 10px!important}
+ .stage{flex-direction:column!important;justify-content:center!important;height:100dvh!important;min-height:0!important;overflow:hidden!important;gap:18px!important;padding:12px 10px!important}
  .intro{order:2!important;width:100%!important;max-width:400px;align-items:center!important}
- .obtn{flex-direction:row!important;flex-wrap:nowrap!important;gap:8px!important;width:100%}
- .obtn .ghost{flex:1 1 0;width:auto!important;min-height:42px!important;padding:8px 10px!important;font-size:12.5px!important;line-height:1.2}
+ .obtn{flex-direction:row!important;flex-wrap:nowrap!important;gap:8px!important;width:auto;justify-content:center!important}
+ .obtn .ghost{flex:none;width:auto!important;min-height:32px!important;padding:6px 13px!important;font-size:12px!important;line-height:1.2;white-space:nowrap;border-width:1px}
 }
 /* start cover */
 .startc{position:absolute;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:30px;text-align:center;border:0;width:100%;cursor:pointer;font:inherit;color:#1F2024;background:linear-gradient(180deg,rgba(211,238,251,.8),rgba(238,241,255,.86));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:opacity .35s}
@@ -1525,5 +1525,12 @@ c.addEventListener('click',function(e){e.stopPropagation();c.classList.add('go')
 .obloc .list{margin-top:12px!important}
 .obloc .tgl{min-height:50px;padding:9px 14px}
 </style>
+<style>
+/* opened on its own (not inside the portfolio): dark, glowy backdrop */
+html.solo,html.solo body{background:radial-gradient(60% 45% at 50% 45%,rgba(90,140,255,.22) 0%,rgba(90,140,255,0) 70%),radial-gradient(40% 35% at 30% 75%,rgba(255,95,162,.12) 0%,rgba(255,95,162,0) 70%),radial-gradient(40% 35% at 72% 22%,rgba(142,107,201,.16) 0%,rgba(142,107,201,0) 70%),#000!important}
+html.solo .phone{box-shadow:0 0 0 1.5px rgba(255,255,255,.22),0 0 60px rgba(110,150,255,.28),0 30px 80px rgba(0,0,0,.6)!important;border-color:#1c1c1e!important}
+html.solo .obtn .ghost:not(.f){color:#fff;border-color:rgba(255,255,255,.7)}
+</style>
+<script>try{if(window.self===window.top)document.documentElement.classList.add('solo')}catch(e){}</script>
 </body>
 </html>
