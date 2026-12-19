@@ -55,7 +55,7 @@ html,body{background:radial-gradient(120% 90% at 0% 0%,#c9d9ff 0%,rgba(201,217,2
 <h1>Suite Spot, live</h1>
 <p>A working prototype of the roommate coordination app. Tap through onboarding, then try every feature on the phone.</p>
 <ul><li><b></b>Make an avatar that changes with your mood</li><li><b></b>Post heads-ups like “friends over to study”</li><li><b></b>Turn passive-aggressive texts into polite asks</li><li><b></b>See who’s home, invite suites, earn rewards</li><li><b></b>Smart reminders to return what you borrowed</li><li><b></b>Split bills and groceries, pay through Venmo</li></ul>
-<div class="obtn"><button class="ghost f" id="hsbtn"><span class="lb-l">Show a home screen notification</span><span class="lb-s">Show a notification</span></button><button class="ghost" id="restart">Restart the demo</button></div>
+<div class="addl">Additional</div><div class="obtn"><button class="ghost f" id="hsbtn"><span class="lb-l">Show a home screen notification</span><span class="lb-s">Show a notification</span></button><button class="ghost" id="restart">Restart the demo</button></div>
 <p class="note">Suitemates, places and data are sample content.</p>
 </section>
 
@@ -1535,10 +1535,15 @@ html.solo .obtn .ghost:not(.f){color:#fff;border-color:rgba(255,255,255,.7)}
 <style>
 .lb-s{display:none}
 @media(min-width:701px){
- .intro{width:268px!important}
+ .intro{width:268px!important;order:2!important}
  .obtn .ghost{width:100%!important;white-space:nowrap;padding:11px 18px!important;font-size:14px!important}
 }
 @media(max-width:700px){.lb-l{display:none}.lb-s{display:inline}}
+</style>
+<style>
+.addl{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5E626B;text-align:center;margin:0 0 10px}
+html.solo .addl{color:rgba(255,255,255,.7)}
+@media(max-width:700px){.addl{display:none}}
 </style>
 </body>
 </html>
